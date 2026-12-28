@@ -8,13 +8,16 @@
 		<TargetFramework>net6.0</TargetFramework>
 		<AssemblyName>NR.CustomMusic</AssemblyName>
 		<RootNamespace>NR.CustomMusic</RootNamespace>
-		<Version>1.0.0</Version>
+		<Version>1.0.1</Version>
 		<Nullable>disable</Nullable>
 		<ImplicitUsings>disable</ImplicitUsings>
 		<LangVersion>latest</LangVersion>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+		<!-- В релизную DLL не попадают локальные пути. -->
+		<DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
 
 		<Interop>$(GameDir)\BepInEx\interop</Interop>
 		<Core>$(GameDir)\BepInEx\core</Core>
